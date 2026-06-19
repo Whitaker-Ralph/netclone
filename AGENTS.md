@@ -45,4 +45,10 @@
 
 ## 📍 Current Progress
 
-- **현재 진행 회차**: 1회차
+- **현재 진행 회차**: 2회차
+
+## 서버-키 사용 안내
+
+서버에서 TMDB API 키를 사용하도록 프록시 API를 생성했습니다. 클라이언트 코드에서는 직접 TMDB 키를 사용하지 말고, /api/tmdb?endpoint=... 형태로 요청하세요. 이 프록시는 자동으로 language=ko-KR, region=KR, api_key를 첨부하며 Next.js 캐싱(next: { revalidate: 3600 })을 적용합니다.
+
+- 이유: 브라우저에서 공개 키 노출을 막기 위함입니다. (필수)
